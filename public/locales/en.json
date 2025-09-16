@@ -1,0 +1,23 @@
+{
+"brand_name": "MySANmarg",
+"dashboard": "Dashboard",
+"profile": "Profile",
+"history": "History",
+"settings": "Settings",
+"help": "Help",
+"consumer_dashboard": "Consumer Dashboard",
+"raise_sos": "Raise SOS",
+"new_request": "New Request",
+"issue_type": "Issue Type",
+"select_issue": "Select an issue",
+"fuel": "Fuel",
+"tire": "Tire",
+"engine": "Engine",
+"pickup": "Pickup",
+"your_location": "Your Location",
+"active_requests": "Active Requests",
+"request_id": "Request",
+"status_pending": "Pending",
+"status_accepted": "Accepted",
+"status_completed": "Completed"
+}

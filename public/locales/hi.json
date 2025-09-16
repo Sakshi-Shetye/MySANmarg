@@ -1,0 +1,23 @@
+{
+"brand_name": "MySANmarg",
+"dashboard": "डैशबोर्ड",
+"profile": "प्रोफ़ाइल",
+"history": "इतिहास",
+"settings": "सेटिंग्स",
+"help": "मदद",
+"consumer_dashboard": "उपभोक्ता डैशबोर्ड",
+"raise_sos": "एसओएस उठाएँ",
+"new_request": "नया अनुरोध",
+"issue_type": "समस्या का प्रकार",
+"select_issue": "एक समस्या चुनें",
+"fuel": "ईंधन",
+"tire": "टायर",
+"engine": "इंजन",
+"pickup": "पिकअप",
+"your_location": "आपका स्थान",
+"active_requests": "सक्रिय अनुरोध",
+"request_id": "अनुरोध",
+"status_pending": "लंबित",
+"status_accepted": "स्वीकृत",
+"status_completed": "पूरा हुआ"
+}
