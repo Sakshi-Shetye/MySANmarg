@@ -18,6 +18,38 @@
 //   );
 // }
 
+//Vvvimp
+// import "leaflet/dist/leaflet.css";
+// import "../styles/global.css";
+// import { Playfair_Display } from "next/font/google";
+
+// const playfair = Playfair_Display({
+//   subsets: ["latin"],
+//   weight: ["600", "700"],
+// });
+
+// export const metadata = {
+//   title: "MySANmarg",
+//   description: "Rural Vehicle Assistance & Employment Platform",
+// };
+
+// export default function RootLayout({
+//   children,
+// }: {
+//   children: React.ReactNode;
+// }) {
+//   return (
+//     <html lang="en">
+//       <body className={`min-h-screen bg-gray-100 ${playfair.className}`}>
+//         <div className="flex">
+//           <main className="flex-1 p-6">{children}</main>
+//         </div>
+//       </body>
+//     </html>
+//   );
+// }
+
+
 
 import "leaflet/dist/leaflet.css";
 import "../styles/global.css";
@@ -39,15 +71,15 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
-      <body className={`min-h-screen bg-gray-100 ${playfair.className}`}>
-        <div className="flex">
-          <main className="flex-1 p-6">{children}</main>
-        </div>
+    <html lang="en" className="w-full h-full">
+      <body className={`h-full w-full bg-gray-100 ${playfair.className}`}>
+        {/* Main content takes full width/height, no padding */}
+        <main className="w-full h-full">{children}</main>
       </body>
     </html>
   );
 }
+
 
 
 

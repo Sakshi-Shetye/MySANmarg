@@ -545,7 +545,7 @@ export default function ProviderRegisterPage() {
   // -------------------
   // Helpers
   // -------------------
-  const skillsList = ["Fuel Delivery", "Towing", "Ambulance", "Jump Start", "Flat Tyre", "Others"];
+  const skillsList = ["Fuel Delivery", "Towing", "Jump Start", "Flat Tyre", "Driver" ," Others"];
 
   const toggleSkill = (skill: string) => {
     setForm((prev) => {

@@ -30,7 +30,6 @@ body {
 } */
 
 
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -44,20 +43,24 @@ body {
   --background-color: #f8fafc; /* default background for whole site */
 }
 
-/* ---------- Global Reset (removes all white spaces) ---------- */
+/* ---------- Global Reset ---------- */
 * {
-  @apply box-border p-0 m-0;
-}
-
-/* ---------- Full-Screen Setup ---------- */
-/* html, body {
-  @apply h-full w-full bg-[var(--background-color)] text-[var(--text-dark)] font-sans;
-} */
-
-
-body, html {
+  @apply box-border;
   margin: 0;
   padding: 0;
+}
+
+/* Make sure everything takes full width/height */
+html,
+body,
+#__next {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  background: var(--background-color);
+  color: var(--text-dark);
+  font-family: sans-serif;
 }
 
 /* ---------- Utility Classes ---------- */

@@ -402,85 +402,468 @@
 //   );
 // }
 
+
+
+
+
+// "use client";
+
+// import { useState } from "react";
+// import { useRouter } from "next/navigation";
+// import BottomNav from "@/components/admin/BottomNav";
+// import Header from "@/components/Header";
+
+// export default function AdminDashboard() {
+//   const [activeTab, setActiveTab] = useState("dashboard");
+//   const router = useRouter();
+
+//   const renderContent = () => {
+//     switch (activeTab) {
+//       case "dashboard":
+//         return (
+//           <div className="flex-grow p-6 space-y-6 overflow-y-auto">
+//             {/* Stats Cards */}
+//             <div className="grid grid-cols-1 gap-6 sm:grid-cols-4">
+//               {[
+//                 { label: "Total Users", value: "1,234", color: "from-blue-500 to-indigo-600" },
+//                 { label: "Providers", value: "567", color: "from-green-500 to-emerald-600" },
+//                 { label: "Total Requests", value: "890", color: "from-purple-500 to-pink-600" },
+//               ].map((item) => (
+//                 <div
+//                   key={item.label}
+//                   className={`flex flex-col gap-2 p-6 rounded-2xl shadow-lg text-white bg-gradient-to-r ${item.color} transform hover:scale-[1.02] transition-all duration-300`}
+//                 >
+//                   <p className="text-sm font-medium opacity-80">{item.label}</p>
+//                   <p className="text-4xl font-extrabold tracking-tight">{item.value}</p>
+//                 </div>
+//               ))}
+
+//               {/* Commission Model Card */}
+//               <div
+//                 onClick={() => router.push("/admin/commisionmodel")}
+//                 className="flex flex-col justify-center items-center gap-2 p-6 rounded-2xl shadow-lg cursor-pointer bg-gradient-to-r from-orange-500 to-red-500 text-white transform hover:scale-[1.03] transition-all duration-300"
+//               >
+//                 <p className="text-lg font-semibold">💰 Commission Model</p>
+//                 <p className="text-sm opacity-90">Manage Commission Policies</p>
+//               </div>
+//             </div>
+
+//             {/* Requests Overview */}
+//             <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+//               {/* By Status */}
+//               <div className="flex flex-col gap-4 p-6 transition-shadow duration-300 bg-white border border-gray-200 shadow-md rounded-2xl hover:shadow-lg">
+//                 <p className="text-lg font-bold text-gray-800">Requests by Status</p>
+//                 <div className="flex items-end justify-around h-40">
+//                   {[
+//                     { label: "Pending", height: "h-24", color: "bg-yellow-500" },
+//                     { label: "In Progress", height: "h-40", color: "bg-blue-600" },
+//                     { label: "Completed", height: "h-16", color: "bg-green-600" },
+//                   ].map((item) => (
+//                     <div key={item.label} className="flex flex-col items-center group">
+//                       <div
+//                         className={`w-10 ${item.height} ${item.color} rounded-t-xl transition-all duration-500 group-hover:scale-105`}
+//                       ></div>
+//                       <p className="mt-2 text-sm font-medium text-gray-600">{item.label}</p>
+//                     </div>
+//                   ))}
+//                 </div>
+//               </div>
+
+//               {/* By Category */}
+//               <div className="flex flex-col gap-4 p-6 transition-shadow duration-300 bg-white border border-gray-200 shadow-md rounded-2xl hover:shadow-lg">
+//                 <p className="text-lg font-bold text-gray-800">Requests by Category</p>
+//                 <div className="flex flex-col gap-4">
+//                   {[
+//                     { label: "Fuel Shortage", percent: 65, color: "bg-red-500" },
+//                     { label: "Flat Tyre", percent: 40, color: "bg-blue-500" },
+//                     { label: "Engine Failure", percent: 55, color: "bg-purple-500" },
+//                     { label: "Battery Issue", percent: 30, color: "bg-green-500" },
+//                   ].map((item) => (
+//                     <div key={item.label} className="flex flex-col gap-2">
+//                       <div className="flex justify-between text-sm font-medium text-gray-700">
+//                         <span>{item.label}</span>
+//                         <span>{item.percent}%</span>
+//                       </div>
+//                       <div className="h-3 bg-gray-200 rounded-full">
+//                         <div
+//                           className={`h-full rounded-full transition-all duration-500 ${item.color}`}
+//                           style={{ width: `${item.percent}%` }}
+//                         ></div>
+//                       </div>
+//                     </div>
+//                   ))}
+//                 </div>
+//               </div>
+//             </div>
+//           </div>
+//         );
+
+//       case "users":
+//         return <div className="p-8 text-xl font-semibold text-center text-gray-700">👥 Users Management</div>;
+//       case "providers":
+//         return <div className="p-8 text-xl font-semibold text-center text-gray-700">⚙️ Providers Management</div>;
+//       case "requests":
+//         return <div className="p-8 text-xl font-semibold text-center text-gray-700">📋 Requests Management</div>;
+//       case "more":
+//         return <div className="p-8 text-xl font-semibold text-center text-gray-700">✨ More Options</div>;
+//       default:
+//         return null;
+//     }
+//   };
+
+//   return (
+//     <div className="bg-[#F3F6FA] min-h-screen flex flex-col font-['Manrope','Noto Sans',sans-serif]">
+//       <Header />
+//       <div className="flex-grow">{renderContent()}</div>
+//       <BottomNav />
+//     </div>
+//   );
+// }
+
+
+
+
+// "use client";
+
+// import { useState } from "react";
+// import { useRouter } from "next/navigation";
+// import BottomNav from "@/components/admin/BottomNav";
+// import Header from "@/components/Header";
+
+// export default function AdminDashboard() {
+//   const [activeTab, setActiveTab] = useState("dashboard");
+//   const router = useRouter();
+
+//   const renderContent = () => {
+//     switch (activeTab) {
+//       case "dashboard":
+//         return (
+//           <div className="flex-grow p-6 space-y-6 overflow-y-auto">
+//             {/* Stats Cards */}
+//             <div className="grid grid-cols-1 gap-6 sm:grid-cols-4">
+//               {[
+//                 { label: "Total Users", value: "1,234", color: "from-blue-500 to-indigo-600" },
+//                 { label: "Providers", value: "567", color: "from-green-500 to-emerald-600" },
+//                 { label: "Total Requests", value: "890", color: "from-purple-500 to-pink-600" },
+//               ].map((item) => (
+//                 <div
+//                   key={item.label}
+//                   className={`flex flex-col gap-2 p-6 rounded-2xl shadow-lg text-white bg-gradient-to-r ${item.color} transform hover:scale-[1.02] transition-all duration-300`}
+//                 >
+//                   <p className="text-sm font-medium opacity-80">{item.label}</p>
+//                   <p className="text-4xl font-extrabold tracking-tight">{item.value}</p>
+//                 </div>
+//               ))}
+
+//               {/* Commission Model Card */}
+//               <div
+//                 onClick={() => router.push("/admin/commisionmodel")}
+//                 className="flex flex-col justify-center items-center gap-2 p-6 rounded-2xl shadow-lg cursor-pointer bg-gradient-to-r from-orange-500 to-red-500 text-white transform hover:scale-[1.03] transition-all duration-300"
+//               >
+//                 <p className="text-lg font-semibold">💰 Commission Model</p>
+//                 <p className="text-sm opacity-90">Manage Commission Policies</p>
+//               </div>
+
+//               {/* User Feedback Card */}
+//               <div
+//                 onClick={() => router.push("/admin/userfeedback")}
+//                 className="flex flex-col justify-center items-center gap-2 p-6 rounded-2xl shadow-lg cursor-pointer bg-gradient-to-r from-teal-500 to-cyan-600 text-white transform hover:scale-[1.03] transition-all duration-300"
+//               >
+//                 <p className="text-lg font-semibold">📊 User Feedback</p>
+//                 <p className="text-sm opacity-90">View all feedback</p>
+//               </div>
+//             </div>
+
+//             {/* Requests Overview */}
+//             <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+//               {/* By Status */}
+//               <div className="flex flex-col gap-4 p-6 transition-shadow duration-300 bg-white border border-gray-200 shadow-md rounded-2xl hover:shadow-lg">
+//                 <p className="text-lg font-bold text-gray-800">Requests by Status</p>
+//                 <div className="flex items-end justify-around h-40">
+//                   {[
+//                     { label: "Pending", height: "h-24", color: "bg-yellow-500" },
+//                     { label: "In Progress", height: "h-40", color: "bg-blue-600" },
+//                     { label: "Completed", height: "h-16", color: "bg-green-600" },
+//                   ].map((item) => (
+//                     <div key={item.label} className="flex flex-col items-center group">
+//                       <div
+//                         className={`w-10 ${item.height} ${item.color} rounded-t-xl transition-all duration-500 group-hover:scale-105`}
+//                       ></div>
+//                       <p className="mt-2 text-sm font-medium text-gray-600">{item.label}</p>
+//                     </div>
+//                   ))}
+//                 </div>
+//               </div>
+
+//               {/* By Category */}
+//               <div className="flex flex-col gap-4 p-6 transition-shadow duration-300 bg-white border border-gray-200 shadow-md rounded-2xl hover:shadow-lg">
+//                 <p className="text-lg font-bold text-gray-800">Requests by Category</p>
+//                 <div className="flex flex-col gap-4">
+//                   {[
+//                     { label: "Fuel Shortage", percent: 65, color: "bg-red-500" },
+//                     { label: "Flat Tyre", percent: 40, color: "bg-blue-500" },
+//                     { label: "Engine Failure", percent: 55, color: "bg-purple-500" },
+//                     { label: "Battery Issue", percent: 30, color: "bg-green-500" },
+//                   ].map((item) => (
+//                     <div key={item.label} className="flex flex-col gap-2">
+//                       <div className="flex justify-between text-sm font-medium text-gray-700">
+//                         <span>{item.label}</span>
+//                         <span>{item.percent}%</span>
+//                       </div>
+//                       <div className="h-3 bg-gray-200 rounded-full">
+//                         <div
+//                           className={`h-full rounded-full transition-all duration-500 ${item.color}`}
+//                           style={{ width: `${item.percent}%` }}
+//                         ></div>
+//                       </div>
+//                     </div>
+//                   ))}
+//                 </div>
+//               </div>
+//             </div>
+//           </div>
+//         );
+
+//       case "users":
+//         return <div className="p-8 text-xl font-semibold text-center text-gray-700">👥 Users Management</div>;
+//       case "providers":
+//         return <div className="p-8 text-xl font-semibold text-center text-gray-700">⚙️ Providers Management</div>;
+//       case "requests":
+//         return <div className="p-8 text-xl font-semibold text-center text-gray-700">📋 Requests Management</div>;
+//       case "more":
+//         return <div className="p-8 text-xl font-semibold text-center text-gray-700">✨ More Options</div>;
+//       default:
+//         return null;
+//     }
+//   };
+
+//   return (
+//     <div className="bg-[#F3F6FA] min-h-screen flex flex-col font-['Manrope','Noto Sans',sans-serif]">
+//       <Header />
+//       <div className="flex-grow">{renderContent()}</div>
+//       <BottomNav  />
+//     </div>
+//   );
+// }
+
+
+// "use client";
+
+// import { useState } from "react";
+// import { useRouter } from "next/navigation";
+// import BottomNav from "@/components/admin/BottomNav";
+// import Header from "@/components/Header";
+
+// export default function AdminDashboard() {
+//   const [activeTab, setActiveTab] = useState("dashboard");
+//   const router = useRouter();
+
+//   const renderContent = () => {
+//     switch (activeTab) {
+//       case "dashboard":
+//         return (
+//           <div className="flex-grow p-6 space-y-6 overflow-y-auto">
+//             {/* Stats Cards */}
+//             <div className="grid grid-cols-1 gap-6 sm:grid-cols-4">
+//               {[
+//                 { label: "Total Users", value: "1,234", color: "from-blue-200 to-blue-300" },
+//                 { label: "Providers", value: "567", color: "from-blue-100 to-blue-200" },
+//                 { label: "Total Requests", value: "890", color: "from-purple-200 to-purple-300" },
+//               ].map((item) => (
+//                 <div
+//                   key={item.label}
+//                   className={`flex flex-col gap-2 p-6 rounded-2xl shadow-md text-gray-800 bg-gradient-to-r ${item.color} transform hover:scale-[1.02] transition-all duration-300`}
+//                 >
+//                   <p className="text-sm font-medium opacity-80">{item.label}</p>
+//                   <p className="text-4xl font-extrabold tracking-tight">{item.value}</p>
+//                 </div>
+//               ))}
+
+//               {/* Commission Model Card */}
+//               <div
+//                 onClick={() => router.push("/admin/commisionmodel")}
+//                 className="flex flex-col justify-center items-center gap-2 p-6 rounded-2xl shadow-md cursor-pointer bg-gradient-to-r from-blue-200 to-blue-300 text-gray-800 transform hover:scale-[1.03] transition-all duration-300"
+//               >
+//                 <p className="text-lg font-semibold">💰 Commission Model</p>
+//                 <p className="text-sm opacity-90">Manage Commission Policies</p>
+//               </div>
+
+//               {/* User Feedback Card */}
+//               <div
+//                 onClick={() => router.push("/admin/userfeedback")}
+//                 className="flex flex-col justify-center items-center gap-2 p-6 rounded-2xl shadow-md cursor-pointer bg-gradient-to-r from-blue-100 to-blue-200 text-gray-800 transform hover:scale-[1.03] transition-all duration-300"
+//               >
+//                 <p className="text-lg font-semibold">📊 User Feedback</p>
+//                 <p className="text-sm opacity-90">View all feedback</p>
+//               </div>
+//             </div>
+
+//             {/* Requests Overview */}
+//             <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+//               {/* By Status */}
+//               <div className="flex flex-col gap-4 p-6 transition-shadow duration-300 bg-white border border-gray-200 shadow-sm rounded-2xl hover:shadow-md">
+//                 <p className="text-lg font-bold text-gray-800">Requests by Status</p>
+//                 <div className="flex items-end justify-around h-40">
+//                   {[
+//                     { label: "Pending", height: "h-24", color: "bg-blue-100" },
+//                     { label: "In Progress", height: "h-40", color: "bg-blue-200" },
+//                     { label: "Completed", height: "h-16", color: "bg-blue-300" },
+//                   ].map((item) => (
+//                     <div key={item.label} className="flex flex-col items-center group">
+//                       <div
+//                         className={`w-10 ${item.height} ${item.color} rounded-t-xl transition-all duration-500 group-hover:scale-105`}
+//                       ></div>
+//                       <p className="mt-2 text-sm font-medium text-gray-600">{item.label}</p>
+//                     </div>
+//                   ))}
+//                 </div>
+//               </div>
+
+//               {/* By Category */}
+//               <div className="flex flex-col gap-4 p-6 transition-shadow duration-300 bg-white border border-gray-200 shadow-sm rounded-2xl hover:shadow-md">
+//                 <p className="text-lg font-bold text-gray-800">Requests by Category</p>
+//                 <div className="flex flex-col gap-4">
+//                   {[
+//                     { label: "Fuel Shortage", percent: 65, color: "bg-blue-100" },
+//                     { label: "Flat Tyre", percent: 40, color: "bg-blue-200" },
+//                     { label: "Engine Failure", percent: 55, color: "bg-blue-300" },
+//                     { label: "Battery Issue", percent: 30, color: "bg-blue-100" },
+//                   ].map((item) => (
+//                     <div key={item.label} className="flex flex-col gap-2">
+//                       <div className="flex justify-between text-sm font-medium text-gray-700">
+//                         <span>{item.label}</span>
+//                         <span>{item.percent}%</span>
+//                       </div>
+//                       <div className="h-3 bg-gray-100 rounded-full">
+//                         <div
+//                           className={`h-full rounded-full transition-all duration-500 ${item.color}`}
+//                           style={{ width: `${item.percent}%` }}
+//                         ></div>
+//                       </div>
+//                     </div>
+//                   ))}
+//                 </div>
+//               </div>
+//             </div>
+//           </div>
+//         );
+
+//       case "users":
+//         return <div className="p-8 text-xl font-semibold text-center text-gray-700">👥 Users Management</div>;
+//       case "providers":
+//         return <div className="p-8 text-xl font-semibold text-center text-gray-700">⚙️ Providers Management</div>;
+//       case "requests":
+//         return <div className="p-8 text-xl font-semibold text-center text-gray-700">📋 Requests Management</div>;
+//       case "more":
+//         return <div className="p-8 text-xl font-semibold text-center text-gray-700">✨ More Options</div>;
+//       default:
+//         return null;
+//     }
+//   };
+
+//   return (
+//     <div className="bg-[#F3F6FA] min-h-screen flex flex-col font-['Manrope','Noto Sans',sans-serif]">
+//       <Header />
+//       <div className="flex-grow">{renderContent()}</div>
+//       <BottomNav activeTab={activeTab} setActiveTab={setActiveTab} />
+//     </div>
+//   );
+// }
+
 "use client";
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import BottomNav from "@/components/admin/BottomNav";
 import Header from "@/components/Header";
+import { Users, Clipboard, DollarSign, Star } from "lucide-react";
 
 export default function AdminDashboard() {
   const [activeTab, setActiveTab] = useState("dashboard");
   const router = useRouter();
 
+  const cardStyle =
+    "flex flex-col items-center gap-3 p-8 rounded-2xl shadow-sm bg-white transform hover:scale-[1.01] transition-all duration-300";
+
   const renderContent = () => {
     switch (activeTab) {
       case "dashboard":
         return (
-          <div className="flex-grow p-6 space-y-6 overflow-y-auto">
-            {/* Stats Cards */}
-            <div className="grid grid-cols-1 gap-6 sm:grid-cols-4">
-              {[
-                { label: "Total Users", value: "1,234", color: "from-blue-500 to-indigo-600" },
-                { label: "Providers", value: "567", color: "from-green-500 to-emerald-600" },
-                { label: "Total Requests", value: "890", color: "from-purple-500 to-pink-600" },
-              ].map((item) => (
-                <div
-                  key={item.label}
-                  className={`flex flex-col gap-2 p-6 rounded-2xl shadow-lg text-white bg-gradient-to-r ${item.color} transform hover:scale-[1.02] transition-all duration-300`}
-                >
-                  <p className="text-sm font-medium opacity-80">{item.label}</p>
-                  <p className="text-4xl font-extrabold tracking-tight">{item.value}</p>
+          <div className="flex-grow p-6 space-y-8 overflow-y-auto">
+            {/* Grid of Cards */}
+            <div className="grid grid-cols-1 gap-6 mt-6 sm:grid-cols-4">
+              {/* Users Card */}
+              <div className={cardStyle} onClick={() => router.push("/admin/users")}>
+                <div className="flex items-center justify-center text-blue-800 bg-blue-200 rounded-full w-14 h-14">
+                  <Users size={24} />
                 </div>
-              ))}
+                <p className="text-lg font-semibold text-gray-800">Users</p>
+                <p className="text-sm text-center text-gray-600">Manage all users</p>
+              </div>
+
+              {/* Providers Card */}
+              <div className={cardStyle} onClick={() => router.push("/admin/providers")}>
+                <div className="flex items-center justify-center text-orange-800 bg-orange-200 rounded-full w-14 h-14">
+                  <Clipboard size={24} />
+                </div>
+                <p className="text-lg font-semibold text-gray-800">Providers</p>
+                <p className="text-sm text-center text-gray-600">Manage all providers</p>
+              </div>
 
               {/* Commission Model Card */}
-              <div
-                onClick={() => router.push("/admin/commisionmodel")}
-                className="flex flex-col justify-center items-center gap-2 p-6 rounded-2xl shadow-lg cursor-pointer bg-gradient-to-r from-orange-500 to-red-500 text-white transform hover:scale-[1.03] transition-all duration-300"
-              >
-                <p className="text-lg font-semibold">💰 Commission Model</p>
-                <p className="text-sm opacity-90">Manage Commission Policies</p>
+              <div className={cardStyle} onClick={() => router.push("/admin/commisionmodel")}>
+                <div className="flex items-center justify-center text-orange-800 bg-orange-200 rounded-full w-14 h-14">
+                  <DollarSign size={24} />
+                </div>
+                <p className="text-lg font-semibold text-gray-800">Commission Model</p>
+                <p className="text-sm text-center text-gray-600">Manage commission policies</p>
+              </div>
+
+              {/* User Feedback Card */}
+              <div className={cardStyle} onClick={() => router.push("/admin/userfeedback")}>
+                <div className="flex items-center justify-center text-teal-800 bg-teal-200 rounded-full w-14 h-14">
+                  <Star size={24} />
+                </div>
+                <p className="text-lg font-semibold text-gray-800">User Feedback</p>
+                <p className="text-sm text-center text-gray-600">View all feedback</p>
               </div>
             </div>
 
             {/* Requests Overview */}
             <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
               {/* By Status */}
-              <div className="flex flex-col gap-4 p-6 transition-shadow duration-300 bg-white border border-gray-200 shadow-md rounded-2xl hover:shadow-lg">
+              <div className="flex flex-col gap-4 p-6 bg-white border border-gray-100 shadow-sm rounded-2xl">
                 <p className="text-lg font-bold text-gray-800">Requests by Status</p>
                 <div className="flex items-end justify-around h-40">
-                  {[
-                    { label: "Pending", height: "h-24", color: "bg-yellow-500" },
-                    { label: "In Progress", height: "h-40", color: "bg-blue-600" },
-                    { label: "Completed", height: "h-16", color: "bg-green-600" },
+                  {[ 
+                    { label: "Pending", height: "h-24", color: "bg-blue-200" },
+                    { label: "In Progress", height: "h-32", color: "bg-blue-300" },
+                    { label: "Completed", height: "h-16", color: "bg-blue-400" },
                   ].map((item) => (
-                    <div key={item.label} className="flex flex-col items-center group">
-                      <div
-                        className={`w-10 ${item.height} ${item.color} rounded-t-xl transition-all duration-500 group-hover:scale-105`}
-                      ></div>
-                      <p className="mt-2 text-sm font-medium text-gray-600">{item.label}</p>
+                    <div key={item.label} className="flex flex-col items-center">
+                      <div className={`w-10 ${item.height} ${item.color} rounded-t-xl`}></div>
+                      <p className="mt-2 text-sm text-gray-500">{item.label}</p>
                     </div>
                   ))}
                 </div>
               </div>
 
               {/* By Category */}
-              <div className="flex flex-col gap-4 p-6 transition-shadow duration-300 bg-white border border-gray-200 shadow-md rounded-2xl hover:shadow-lg">
+              <div className="flex flex-col gap-4 p-6 bg-white border border-gray-100 shadow-sm rounded-2xl">
                 <p className="text-lg font-bold text-gray-800">Requests by Category</p>
                 <div className="flex flex-col gap-4">
                   {[
-                    { label: "Fuel Shortage", percent: 65, color: "bg-red-500" },
-                    { label: "Flat Tyre", percent: 40, color: "bg-blue-500" },
-                    { label: "Engine Failure", percent: 55, color: "bg-purple-500" },
-                    { label: "Battery Issue", percent: 30, color: "bg-green-500" },
+                    { label: "Fuel Shortage", percent: 65, color: "bg-blue-200" },
+                    { label: "Flat Tyre", percent: 40, color: "bg-blue-300" },
+                    { label: "Engine Failure", percent: 55, color: "bg-blue-400" },
+                    { label: "Battery Issue", percent: 30, color: "bg-blue-200" },
                   ].map((item) => (
                     <div key={item.label} className="flex flex-col gap-2">
-                      <div className="flex justify-between text-sm font-medium text-gray-700">
+                      <div className="flex justify-between text-sm text-gray-500">
                         <span>{item.label}</span>
                         <span>{item.percent}%</span>
                       </div>
-                      <div className="h-3 bg-gray-200 rounded-full">
+                      <div className="h-3 bg-gray-100 rounded-full">
                         <div
                           className={`h-full rounded-full transition-all duration-500 ${item.color}`}
                           style={{ width: `${item.percent}%` }}
@@ -508,9 +891,9 @@ export default function AdminDashboard() {
   };
 
   return (
-    <div className="bg-[#F3F6FA] min-h-screen flex flex-col font-['Manrope','Noto Sans',sans-serif]">
+    <div className="bg-sky-100 min-h-screen flex flex-col font-['Manrope','Noto Sans',sans-serif]">
       <Header />
-      <div className="flex-grow">{renderContent()}</div>
+      <div className="flex-grow pt-6">{renderContent()}</div>
       <BottomNav />
     </div>
   );
