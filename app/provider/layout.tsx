@@ -80,7 +80,8 @@ export default function ProviderLayout({ children }) {
   const router = useRouter();
 
   // Hide nav on login/register
-  const shouldHideNav = pathname === "/provider" || pathname === "/provider/register";
+  const shouldHideNav = pathname === "/provider" || pathname === "/provider/register" || pathname === "/provider/sign-up" || pathname === "/provider/login";
+
 
   const menuItems = [
     { name: "Dashboard", href: "/provider/dashboard", icon: "dashboard" },
