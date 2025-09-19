@@ -489,6 +489,118 @@
 
 
 
+// "use client";
+
+// import { useRouter } from "next/navigation";
+// import { Menu, Transition } from "@headlessui/react";
+// import { Fragment } from "react";
+// import { Settings } from "lucide-react";
+// import Image from "next/image";
+
+// export default function Header() {
+//   const router = useRouter();
+
+//   return (
+//     <header className="sticky top-0 z-50 border-b shadow-md backdrop-blur-md bg-gradient-to-r from-blue-500/80 via-blue-600/80 to-blue-700/80 border-white/20">
+//       <div className="flex items-center justify-between px-4 py-2 mx-auto max-w-7xl">
+        
+//         {/* Brand / Logo */}
+//         <div className="flex items-center gap-3 leading-tight">
+//           {/* ✅ Logo image */}
+//           <Image
+//             src="/logo.png" // ✅ directly from public/
+//             alt="MySANmarg Logo"
+//             width={80}
+//             height={60}
+//             className="rounded-md"
+//             priority
+//           />
+
+//           {/* Brand name */}
+//           <div className="flex flex-col">
+//             <h1
+//               className="text-3xl font-extrabold tracking-tight drop-shadow-sm"
+//               style={{
+//                 fontFamily: "'Playfair Display', serif",
+//                 WebkitTextStroke: "0.5px rgba(0,0,0,0.5)",
+//                 WebkitTextFillColor: "transparent",
+//               }}
+//             >
+//               <span className="bg-clip-text bg-gradient-to-r from-green-700 to-green-400">
+//                 My
+//               </span>
+//               <span className="mx-1 bg-clip-text bg-gradient-to-r from-yellow-500 to-yellow-300">
+//                 SAN
+//               </span>
+//               <span className="bg-clip-text bg-gradient-to-r from-red-700 to-rose-500">
+//                 marg
+//               </span>
+//             </h1>
+//             <p
+//               className="text-[11px] md:text-xs font-medium text-gray-100"
+//               style={{ fontFamily: "'Inter', sans-serif" }}
+//             >
+//               Smart Assistance Network — Helping Rural India, On Time.
+//             </p>
+//           </div>
+//         </div>
+
+//         {/* Right-side controls */}
+//         <div className="flex items-center gap-2">
+//           <Menu as="div" className="relative">
+//             <Menu.Button className="flex items-center justify-center transition-transform rounded-full shadow-md w-9 h-9 bg-white/90 backdrop-blur-md hover:scale-105 group">
+//               <Settings className="w-5 h-5 text-blue-700 transition-transform duration-300 group-hover:rotate-90" />
+//             </Menu.Button>
+
+//             <Transition
+//               as={Fragment}
+//               enter="transition ease-out duration-200"
+//               enterFrom="transform opacity-0 scale-95"
+//               enterTo="transform opacity-100 scale-100"
+//               leave="transition ease-in duration-150"
+//               leaveFrom="transform opacity-100 scale-100"
+//               leaveTo="transform opacity-0 scale-95"
+//             >
+//               <Menu.Items className="absolute right-0 mt-2 overflow-hidden origin-top-right border border-gray-200 shadow-lg outline-none w-44 bg-white/95 backdrop-blur-md rounded-xl">
+//                 <div className="py-1">
+//                   <Menu.Item>
+//                     {({ active }) => (
+//                       <button
+//                         onClick={() => router.push("/user/profile")}
+//                         className={`${
+//                           active ? "bg-blue-50 text-blue-700" : "text-gray-800"
+//                         } w-full text-left px-4 py-2 text-sm`}
+//                       >
+//                         👤 Profile
+//                       </button>
+//                     )}
+//                   </Menu.Item>
+//                   <Menu.Item>
+//                     {({ active }) => (
+//                       <button
+//                         onClick={() => router.replace("/login")}
+//                         className={`${
+//                           active ? "bg-blue-50 text-blue-700" : "text-gray-800"
+//                         } w-full text-left px-4 py-2 text-sm`}
+//                       >
+//                         📲 Logout
+//                       </button>
+//                     )}
+//                   </Menu.Item>
+//                 </div>
+//               </Menu.Items>
+//             </Transition>
+//           </Menu>
+//         </div>
+//       </div>
+//     </header>
+//   );
+// }
+
+
+
+
+
 "use client";
 
 import { useRouter } from "next/navigation";
@@ -508,7 +620,7 @@ export default function Header() {
         <div className="flex items-center gap-3 leading-tight">
           {/* ✅ Logo image */}
           <Image
-            src="/logo.png" // ✅ directly from public/
+            src="/logo3.png" // ✅ directly from public/
             alt="MySANmarg Logo"
             width={80}
             height={60}

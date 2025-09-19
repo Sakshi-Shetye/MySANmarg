@@ -83,3 +83,82 @@ export default function RequestsPage() {
     </div>
   );
 }
+
+// "use client";
+
+// import { useState, useEffect } from "react";
+// import { CheckCircle, Loader2 } from "lucide-react";
+// import { db, auth } from "@/lib/firebaseConfig"; 
+// import { collection, doc, query, where, onSnapshot } from "firebase/firestore";
+// import BottomNav from "@/components/BottomNav";
+// import Header from "@/components/Header";
+
+// export default function RequestsPage() {
+//   const [requests, setRequests] = useState<any[]>([]);
+//   const user = auth.currentUser;
+
+//   useEffect(() => {
+//     if (!user) return;
+
+//     // Listen to "requestStatus" collection for this user
+//     const q = query(
+//       collection(db, "requestStatus"),
+//       where("uid", "==", user.uid)
+//     );
+
+//     const unsubscribe = onSnapshot(q, (querySnapshot) => {
+//       const data = querySnapshot.docs.map(doc => ({
+//         id: doc.id,
+//         ...doc.data()
+//       }));
+//       setRequests(data);
+//     });
+
+//     return () => unsubscribe();
+//   }, [user]);
+
+//   if (!user) return <div>Please login to see your requests.</div>;
+//   if (requests.length === 0) return <div>Loading requests...</div>;
+
+//   return (
+//     <div className="flex flex-col min-h-screen bg-gray-50">
+//       <Header />
+//       <header className="p-4 text-lg font-semibold text-center text-black bg-white shadow">
+//         My Requests
+//       </header>
+
+//       <main className="flex-1 p-4 space-y-6">
+//         {requests.map((request) => (
+//           <div key={request.id} className="p-6 bg-white shadow rounded-2xl">
+//             <h2 className="mb-4 text-xl font-semibold text-center text-gray-800">
+//               Request ID: {request.id}
+//             </h2>
+//             <div className="space-y-4">
+//               {request.status.map((s: any, idx: number) => (
+//                 <div
+//                   key={idx}
+//                   className="flex items-center pb-2 space-x-4 border-b last:border-0"
+//                 >
+//                   {s.done ? (
+//                     <CheckCircle className="w-6 h-6 text-green-500" />
+//                   ) : (
+//                     <Loader2 className="w-6 h-6 text-gray-400 animate-spin" />
+//                   )}
+//                   <span
+//                     className={`text-base ${
+//                       s.done ? "text-green-600 font-medium" : "text-gray-500"
+//                     }`}
+//                   >
+//                     {s.step}
+//                   </span>
+//                 </div>
+//               ))}
+//             </div>
+//           </div>
+//         ))}
+//       </main>
+
+//       <BottomNav />
+//     </div>
+//   );
+// }
