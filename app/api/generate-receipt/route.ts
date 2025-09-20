@@ -756,99 +756,428 @@
 
 
 
-import { NextRequest } from "next/server";
-import { PDFDocument, StandardFonts, rgb } from "pdf-lib";
+// import { NextRequest } from "next/server";
+// import { PDFDocument, StandardFonts, rgb } from "pdf-lib";
+// import fs from "fs";
+// import path from "path";
+
+// export const runtime = "nodejs";
+
+// export async function POST(req: NextRequest) {
+//   try {
+//     const body = await req.json();
+//     const { date, service, provider, cost, status } = body;
+
+//     const pdfDoc = await PDFDocument.create();
+//     const page = pdfDoc.addPage([600, 700]);
+//     const { width, height } = page.getSize();
+
+//     const font = await pdfDoc.embedFont(StandardFonts.Helvetica);
+//     const boldFont = await pdfDoc.embedFont(StandardFonts.HelveticaBold);
+
+//     let y = height - 50;
+
+//     // Logo
+//     try {
+//       const logoPath = path.resolve("./public/logo3.png");
+//       const logoBytes = fs.readFileSync(logoPath);
+//       const logoImage = await pdfDoc.embedPng(logoBytes);
+//       const logoDims = logoImage.scale(0.2);
+
+//       const logoX = (width - logoDims.width) / 2;
+//       page.drawImage(logoImage, { x: logoX, y: y - logoDims.height, width: logoDims.width, height: logoDims.height });
+//       y -= logoDims.height + 10;
+//     } catch (err) {
+//       console.warn("Logo not found", err);
+//     }
+
+//     // Tagline
+//     const tagline = "Smart Assistance Network — Helping Rural India, On Time";
+//     const taglineWidth = font.widthOfTextAtSize(tagline, 10);
+//     page.drawText(tagline, { x: (width - taglineWidth) / 2, y, size: 10, font, color: rgb(0.2, 0.4, 0.8) });
+//     y -= 40;
+
+//     // Header
+//     const headerText = "SERVICE RECEIPT";
+//     const headerWidth = boldFont.widthOfTextAtSize(headerText, 22);
+//     page.drawText(headerText, { x: (width - headerWidth) / 2, y, size: 22, font: boldFont, color: rgb(0.05, 0.2, 0.5) });
+//     y -= 50;
+
+//     const tableStartX = 50;
+//     const tableWidth = 500;
+//     const rowHeight = 30;
+//     let currentY = y;
+
+//     const details: [string, string][] = [
+//       ["Date", date],
+//       ["Service", service],
+//       ["Provider", provider],
+//       ["Cost", `INR ${cost}`],
+//       ["Payment Status", status],
+//     ];
+
+//     details.forEach(([label, value], i) => {
+//       page.drawRectangle({
+//         x: tableStartX,
+//         y: currentY - rowHeight + 5,
+//         width: tableWidth,
+//         height: rowHeight,
+//         color: i % 2 === 0 ? rgb(0.95, 0.97, 1) : rgb(1, 1, 1),
+//       });
+
+//       page.drawText(label + ":", { x: tableStartX + 10, y: currentY - 20, size: 12, font: boldFont, color: rgb(0.05, 0.2, 0.5) });
+
+//       const valueColor = label === "Payment Status" && status === "Paid" ? rgb(0, 0.6, 0) : label === "Payment Status" ? rgb(0.8, 0, 0) : rgb(0, 0, 0);
+
+//       page.drawText(value, { x: tableStartX + 200, y: currentY - 20, size: 12, font, color: valueColor });
+
+//       page.drawLine({ start: { x: tableStartX, y: currentY - rowHeight + 5 }, end: { x: tableStartX + tableWidth, y: currentY - rowHeight + 5 }, thickness: 0.5, color: rgb(0.7, 0.7, 0.7) });
+
+//       currentY -= rowHeight;
+//     });
+
+//     page.drawRectangle({ x: tableStartX, y: currentY + 5, width: tableWidth, height: details.length * rowHeight, borderColor: rgb(0.05, 0.2, 0.5), borderWidth: 1 });
+
+//     // Footer
+//     const footerY = 50;
+//     page.drawLine({ start: { x: 50, y: footerY + 20 }, end: { x: width - 50, y: footerY + 20 }, thickness: 0.5, color: rgb(0.7, 0.7, 0.7) });
+//     const footerText = "Thank you for using MySANmarg!";
+//     const footerTextWidth = font.widthOfTextAtSize(footerText, 12);
+//     page.drawText(footerText, { x: (width - footerTextWidth) / 2, y: footerY, size: 12, font, color: rgb(0.05, 0.2, 0.5) });
+
+//     const pdfBytes = await pdfDoc.save();
+//     return new Response(new Uint8Array(pdfBytes), { status: 200, headers: { "Content-Type": "application/pdf", "Content-Disposition": `attachment; filename="${service}-receipt.pdf"` } });
+//   } catch (err) {
+//     console.error(err);
+//     return new Response(JSON.stringify({ error: "Failed to generate PDF" }), { status: 500, headers: { "Content-Type": "application/json" } });
+//   }
+// }
+
+import { NextRequest, NextResponse } from "next/server";
+import { adminDb } from "@/lib/firebaseAdmin";
+import { PDFDocument, rgb, StandardFonts } from "pdf-lib";
 import fs from "fs";
 import path from "path";
 
-export const runtime = "nodejs";
-
 export async function POST(req: NextRequest) {
   try {
-    const body = await req.json();
-    const { date, service, provider, cost, status } = body;
-
-    const pdfDoc = await PDFDocument.create();
-    const page = pdfDoc.addPage([600, 700]);
-    const { width, height } = page.getSize();
-
-    const font = await pdfDoc.embedFont(StandardFonts.Helvetica);
-    const boldFont = await pdfDoc.embedFont(StandardFonts.HelveticaBold);
-
-    let y = height - 50;
-
-    // Logo
-    try {
-      const logoPath = path.resolve("./public/logo3.png");
-      const logoBytes = fs.readFileSync(logoPath);
-      const logoImage = await pdfDoc.embedPng(logoBytes);
-      const logoDims = logoImage.scale(0.2);
-
-      const logoX = (width - logoDims.width) / 2;
-      page.drawImage(logoImage, { x: logoX, y: y - logoDims.height, width: logoDims.width, height: logoDims.height });
-      y -= logoDims.height + 10;
-    } catch (err) {
-      console.warn("Logo not found", err);
+    const { paymentDocId } = await req.json();
+    if (!paymentDocId) {
+      return NextResponse.json({ error: "Missing paymentDocId" }, { status: 400 });
     }
 
-    // Tagline
-    const tagline = "Smart Assistance Network — Helping Rural India, On Time";
-    const taglineWidth = font.widthOfTextAtSize(tagline, 10);
-    page.drawText(tagline, { x: (width - taglineWidth) / 2, y, size: 10, font, color: rgb(0.2, 0.4, 0.8) });
-    y -= 40;
+    // 🔹 Fetch payment data from Firestore
+    const snap = await adminDb.collection("payments").doc(paymentDocId).get();
+    if (!snap.exists) {
+      return NextResponse.json({ error: "Payment document not found" }, { status: 404 });
+    }
+    const data = snap.data();
 
-    // Header
-    const headerText = "SERVICE RECEIPT";
-    const headerWidth = boldFont.widthOfTextAtSize(headerText, 22);
-    page.drawText(headerText, { x: (width - headerWidth) / 2, y, size: 22, font: boldFont, color: rgb(0.05, 0.2, 0.5) });
-    y -= 50;
+    // 🔹 Create PDF
+    const pdfDoc = await PDFDocument.create();
+    const page = pdfDoc.addPage([595, 842]); // A4 size (points)
+    const { width, height } = page.getSize();
+    
+    // Fonts
+    const helveticaFont = await pdfDoc.embedFont(StandardFonts.Helvetica);
+    const helveticaBoldFont = await pdfDoc.embedFont(StandardFonts.HelveticaBold);
 
-    const tableStartX = 50;
-    const tableWidth = 500;
-    const rowHeight = 30;
-    let currentY = y;
+    let currentY = height - 50;
 
-    const details: [string, string][] = [
-      ["Date", date],
-      ["Service", service],
-      ["Provider", provider],
-      ["Cost", `INR ${cost}`],
-      ["Payment Status", status],
+    // 🔹 Add Logo in top left corner and Company Name next to it
+    try {
+      const logoPath = path.join(process.cwd(), "public", "logo3.png");
+      const logoBytes = fs.readFileSync(logoPath);
+      const logoImage = await pdfDoc.embedPng(logoBytes);
+      const logoDims = logoImage.scale(0.08); // Much smaller logo
+      
+      // Place logo in top left corner
+      page.drawImage(logoImage, {
+        x: 50,
+        y: currentY - 30,
+        width: logoDims.width,
+        height: logoDims.height,
+      });
+      
+      // Company name next to logo
+      page.drawText("MySanMarg", {
+        x: 50 + logoDims.width + 10, // 10 points spacing after logo
+        y: currentY - 20,
+        size: 18,
+        font: helveticaBoldFont,
+        color: rgb(0, 0, 0),
+      });
+      
+      currentY -= 60;
+    } catch (logoError) {
+      console.warn("Logo not found, proceeding without logo");
+      page.drawText("MySanMarg", {
+        x: 50,
+        y: currentY - 20,
+        size: 18,
+        font: helveticaBoldFont,
+        color: rgb(0, 0, 0),
+      });
+      currentY -= 40;
+    }
+
+    // 🔹 Payment Receipt Title (exactly as in PDF)
+    page.drawText("Payment Receipt", {
+      x: 50,
+      y: currentY,
+      size: 18,
+      font: helveticaBoldFont,
+      color: rgb(0, 0, 0),
+    });
+    currentY -= 25;
+
+    // 🔹 Provider line (exactly as in PDF)
+    page.drawText(`Provider: ${data?.provider || "p_id1234"}`, {
+      x: 50,
+      y: currentY,
+      size: 12,
+      font: helveticaFont,
+      color: rgb(0, 0, 0),
+    });
+    currentY -= 20;
+
+    // 🔹 Receipt ID (exactly as in PDF format - ensure it fits on one line)
+    const today = new Date();
+    const year = today.getFullYear();
+    const month = String(today.getMonth() + 1).padStart(2, '0');
+    const day = String(today.getDate()).padStart(2, '0');
+    const dateStr = `${year}${month}${day}`;
+    const providerShort = (data?.provider || 'p_id1234').substring(0, 8); // Limit provider ID length
+    const receiptId = `RCPT-${dateStr}-${providerShort}-${Math.floor(Math.random() * 900) + 100}`;
+    
+    page.drawText(`Receipt ID: ${receiptId}`, {
+      x: 50,
+      y: currentY,
+      size: 10, // Smaller font to ensure it fits
+      font: helveticaFont,
+      color: rgb(0, 0, 0),
+    });
+    currentY -= 35;
+
+    // 🔹 Receipt details header (exactly as in PDF)
+    page.drawText("Receipt details", {
+      x: 50,
+      y: currentY,
+      size: 14,
+      font: helveticaBoldFont,
+      color: rgb(0, 0, 0),
+    });
+    currentY -= 25;
+
+    // 🔹 Receipt details content (exactly as in PDF layout)
+    page.drawText("Service:", {
+      x: 50,
+      y: currentY,
+      size: 12,
+      font: helveticaFont,
+      color: rgb(0, 0, 0),
+    });
+    page.drawText(data?.service || "Fuel", {
+      x: 150,
+      y: currentY,
+      size: 12,
+      font: helveticaFont,
+      color: rgb(0, 0, 0),
+    });
+    currentY -= 20;
+
+    page.drawText("Provider ID:", {
+      x: 50,
+      y: currentY,
+      size: 12,
+      font: helveticaFont,
+      color: rgb(0, 0, 0),
+    });
+    page.drawText(data?.provider || "p_id1234", {
+      x: 150,
+      y: currentY,
+      size: 12,
+      font: helveticaFont,
+      color: rgb(0, 0, 0),
+    });
+    currentY -= 20;
+
+    // Format date exactly like in PDF: 18/9/2025, 9:34:11 PM (Asia/Kolkata)
+    const formatDate = (timestamp) => {
+      if (!timestamp?._seconds) return "18/9/2025, 9:34:11 PM (Asia/Kolkata)";
+      
+      const date = new Date(timestamp._seconds * 1000);
+      const day = date.getDate();
+      const month = date.getMonth() + 1;
+      const year = date.getFullYear();
+      const time = date.toLocaleTimeString('en-US', {
+        timeZone: 'Asia/Kolkata',
+        hour: 'numeric',
+        minute: '2-digit',
+        second: '2-digit',
+        hour12: true
+      });
+      
+      return `${day}/${month}/${year}, ${time} (Asia/Kolkata)`;
+    };
+
+    page.drawText("Date & Time:", {
+      x: 50,
+      y: currentY,
+      size: 12,
+      font: helveticaFont,
+      color: rgb(0, 0, 0),
+    });
+    page.drawText(formatDate(data?.createdAt), {
+      x: 150,
+      y: currentY,
+      size: 12,
+      font: helveticaFont,
+      color: rgb(0, 0, 0),
+    });
+    currentY -= 20;
+
+    page.drawText("Status:", {
+      x: 50,
+      y: currentY,
+      size: 12,
+      font: helveticaFont,
+      color: rgb(0, 0, 0),
+    });
+    page.drawText(data?.status?.toUpperCase() || "PAID", {
+      x: 150,
+      y: currentY,
+      size: 12,
+      font: helveticaFont,
+      color: rgb(0, 0, 0),
+    });
+    currentY -= 35;
+
+    // 🔹 Amount Paid section (exactly as in PDF)
+    page.drawText("Amount Paid", {
+      x: 50,
+      y: currentY,
+      size: 14,
+      font: helveticaBoldFont,
+      color: rgb(0, 0, 0),
+    });
+    currentY -= 25;
+
+    const currency = data?.currency || "INR";
+    const amount = data?.amount ? parseFloat(data.amount).toLocaleString('en-IN', {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2
+    }) : "2,000.00";
+
+    page.drawText(`${currency} ${amount}`, {
+      x: 50,
+      y: currentY,
+      size: 14,
+      font: helveticaBoldFont,
+      color: rgb(0, 0, 0),
+    });
+    currentY -= 35;
+
+    // 🔹 Item Description section (exactly as in PDF)
+    page.drawText("Item Description", {
+      x: 50,
+      y: currentY,
+      size: 14,
+      font: helveticaBoldFont,
+      color: rgb(0, 0, 0),
+    });
+    currentY -= 25;
+
+    // Table layout exactly as in PDF
+    const tableRows = [
+      ["Service", data?.service || "Fuel"],
+      ["Provider", data?.provider || "p_id1234"],
+      ["Amount", `${currency} ${amount}`],
+      ["Status", data?.status?.toUpperCase() || "PAID"],
+      ["Date", formatDate(data?.createdAt)]
     ];
 
-    details.forEach(([label, value], i) => {
-      page.drawRectangle({
-        x: tableStartX,
-        y: currentY - rowHeight + 5,
-        width: tableWidth,
-        height: rowHeight,
-        color: i % 2 === 0 ? rgb(0.95, 0.97, 1) : rgb(1, 1, 1),
+    tableRows.forEach(([label, value]) => {
+      page.drawText(label, {
+        x: 50,
+        y: currentY,
+        size: 12,
+        font: helveticaFont,
+        color: rgb(0, 0, 0),
       });
-
-      page.drawText(label + ":", { x: tableStartX + 10, y: currentY - 20, size: 12, font: boldFont, color: rgb(0.05, 0.2, 0.5) });
-
-      const valueColor = label === "Payment Status" && status === "Paid" ? rgb(0, 0.6, 0) : label === "Payment Status" ? rgb(0.8, 0, 0) : rgb(0, 0, 0);
-
-      page.drawText(value, { x: tableStartX + 200, y: currentY - 20, size: 12, font, color: valueColor });
-
-      page.drawLine({ start: { x: tableStartX, y: currentY - rowHeight + 5 }, end: { x: tableStartX + tableWidth, y: currentY - rowHeight + 5 }, thickness: 0.5, color: rgb(0.7, 0.7, 0.7) });
-
-      currentY -= rowHeight;
+      page.drawText(value, {
+        x: 150,
+        y: currentY,
+        size: 12,
+        font: helveticaFont,
+        color: rgb(0, 0, 0),
+      });
+      currentY -= 20;
     });
 
-    page.drawRectangle({ x: tableStartX, y: currentY + 5, width: tableWidth, height: details.length * rowHeight, borderColor: rgb(0.05, 0.2, 0.5), borderWidth: 1 });
+    currentY -= 25;
 
-    // Footer
-    const footerY = 50;
-    page.drawLine({ start: { x: 50, y: footerY + 20 }, end: { x: width - 50, y: footerY + 20 }, thickness: 0.5, color: rgb(0.7, 0.7, 0.7) });
-    const footerText = "Thank you for using MySANmarg!";
-    const footerTextWidth = font.widthOfTextAtSize(footerText, 12);
-    page.drawText(footerText, { x: (width - footerTextWidth) / 2, y: footerY, size: 12, font, color: rgb(0.05, 0.2, 0.5) });
+    // 🔹 Thank you message (exactly as in PDF)
+    page.drawText("Thank you for your payment. If you have any questions about this receipt, please contact", {
+      x: 50,
+      y: currentY,
+      size: 11,
+      font: helveticaFont,
+      color: rgb(0, 0, 0),
+    });
+    currentY -= 15;
+
+    page.drawText("the service provider.", {
+      x: 50,
+      y: currentY,
+      size: 11,
+      font: helveticaFont,
+      color: rgb(0, 0, 0),
+    });
+    currentY -= 40;
+
+    // 🔹 Authorized Signature (exactly as in PDF)
+    page.drawText("Authorized Signature", {
+      x: 50,
+      y: currentY,
+      size: 12,
+      font: helveticaBoldFont,
+      color: rgb(0, 0, 0),
+    });
+    currentY -= 50;
+
+    // 🔹 Generated timestamp (exactly as in PDF format)
+    const now = new Date();
+    const generatedDate = now.toLocaleDateString('en-GB', {
+      day: 'numeric',
+      month: 'short',
+      year: 'numeric'
+    });
+    const generatedTime = now.toLocaleTimeString('en-US', {
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: true
+    });
+    
+    page.drawText(`Generated on: ${generatedDate} ${generatedTime} (system time)`, {
+      x: 50,
+      y: currentY,
+      size: 10,
+      font: helveticaFont,
+      color: rgb(0.4, 0.4, 0.4),
+    });
 
     const pdfBytes = await pdfDoc.save();
-    return new Response(new Uint8Array(pdfBytes), { status: 200, headers: { "Content-Type": "application/pdf", "Content-Disposition": `attachment; filename="${service}-receipt.pdf"` } });
-  } catch (err) {
-    console.error(err);
-    return new Response(JSON.stringify({ error: "Failed to generate PDF" }), { status: 500, headers: { "Content-Type": "application/json" } });
+
+    return new NextResponse(Buffer.from(pdfBytes), {
+      status: 200,
+      headers: {
+        "Content-Type": "application/pdf",
+        "Content-Disposition": `attachment; filename="receipt-${paymentDocId}.pdf"`,
+      },
+    });
+  } catch (err: any) {
+    console.error("Receipt generation error:", err);
+    return NextResponse.json({ error: err.message }, { status: 500 });
   }
 }

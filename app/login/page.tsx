@@ -250,7 +250,7 @@ export default function LoginPage() {
 
         <p className="mt-6 text-sm text-center text-gray-600">
           Don’t have an account?{" "}
-          <a href="/signup" className="font-semibold text-blue-600 hover:text-blue-500">
+          <a href="/sign-up" className="font-semibold text-blue-600 hover:text-blue-500">
             Sign Up
           </a>
         </p>

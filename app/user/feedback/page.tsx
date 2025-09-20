@@ -150,7 +150,7 @@ export default function FeedbackPage() {
 // import BottomNav from "@/components/BottomNav";
 // import Header from "@/components/Header";
 // import { addDoc, collection, serverTimestamp } from "firebase/firestore";
-// import { auth, db } from "@/lib/firebase"; // ✅ make sure firebase is configured here
+// import { auth, db } from "@/lib/firebaseConfig"; // ✅ make sure firebase is configured here
 
 // export default function FeedbackPage() {
 //   const [rating, setRating] = useState(0);
@@ -317,6 +317,164 @@ export default function FeedbackPage() {
 // }
 
 
+
+// "use client";
+
+// import { useEffect, useState } from "react";
+// import { collection, getDocs, query, orderBy } from "firebase/firestore";
+// import { onAuthStateChanged } from "firebase/auth";
+// import { db, auth } from "@/lib/firebaseConfig";
+// import Header from "@/components/Header";
+// import BottomNav from "@/components/admin/BottomNav";
+
+// interface Feedback {
+//   id: string;
+//   userId: string;
+//   rating: number;
+//   serviceFeedback: string;
+//   appFeedback: string;
+//   comments?: string;
+//   createdAt?: string;
+// }
+
+// export default function UserFeedbackPage() {
+//   const [feedbacks, setFeedbacks] = useState<Feedback[]>([]);
+//   const [loading, setLoading] = useState(true);
+//   const [isAdmin, setIsAdmin] = useState(false);
+//   const [checkedAuth, setCheckedAuth] = useState(false);
+
+//   useEffect(() => {
+//     const unsubscribe = onAuthStateChanged(auth, async (user) => {
+//       if (!user) {
+//         setIsAdmin(false);
+//         setCheckedAuth(true);
+//         setLoading(false);
+//         return;
+//       }
+
+//       try {
+//         // Fetch user profile to check isAdmin flag
+//         const userDoc = await getDocs(collection(db, "users"));
+//         const doc = userDoc.docs.find((d) => d.id === user.uid);
+//         if (doc?.data()?.isAdmin) {
+//           setIsAdmin(true);
+//         }
+//       } catch (err) {
+//         console.error("Error checking admin status:", err);
+//       } finally {
+//         setCheckedAuth(true);
+//       }
+//     });
+
+//     return () => unsubscribe();
+//   }, []);
+
+//   useEffect(() => {
+//     if (!isAdmin) return; // Only admins should fetch feedback
+
+//     const fetchFeedback = async () => {
+//       try {
+//         const q = query(collection(db, "feedback"), orderBy("createdAt", "desc"));
+//         const querySnapshot = await getDocs(q);
+
+//         const feedbackList: Feedback[] = querySnapshot.docs.map((doc) => {
+//           const data = doc.data();
+//           return {
+//             id: doc.id,
+//             userId: data.userId || "Unknown",
+//             rating: data.rating || 0,
+//             serviceFeedback: data.serviceFeedback || "",
+//             appFeedback: data.appFeedback || "",
+//             comments: data.comments || "",
+//             createdAt: data.createdAt?.toDate().toLocaleString() || "N/A",
+//           };
+//         });
+
+//         setFeedbacks(feedbackList);
+//       } catch (error) {
+//         console.error("Error fetching feedback:", error);
+//       } finally {
+//         setLoading(false);
+//       }
+//     };
+
+//     fetchFeedback();
+//   }, [isAdmin]);
+
+//   if (!checkedAuth) {
+//     return <p className="text-center text-gray-500">Checking authentication…</p>;
+//   }
+
+//   if (!isAdmin) {
+//     return (
+//       <div className="flex flex-col items-center justify-center min-h-screen bg-[#F3F6FA]">
+//         <Header />
+//         <main className="p-6 text-center">
+//           <h1 className="text-2xl font-bold text-red-600">🚫 Access Denied</h1>
+//           <p className="mt-2 text-gray-700">
+//             You don’t have permission to view this page.
+//           </p>
+//         </main>
+//         <BottomNav />
+//       </div>
+//     );
+//   }
+
+//   return (
+//     <div className="flex flex-col min-h-screen bg-[#F3F6FA] font-['Manrope','Noto Sans',sans-serif]">
+//       <Header />
+
+//       <main className="flex-grow p-6">
+//         <h1 className="flex items-center gap-2 mb-6 text-3xl font-bold text-blue-700">
+//           📊 User Feedback
+//         </h1>
+
+//         {loading ? (
+//           <p className="text-center text-gray-500">Loading feedback...</p>
+//         ) : feedbacks.length === 0 ? (
+//           <p className="text-lg text-center text-gray-600">
+//             No feedback submitted yet.
+//           </p>
+//         ) : (
+//           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+//             {feedbacks.map((fb) => (
+//               <div
+//                 key={fb.id}
+//                 className="p-6 transition-all duration-300 bg-white border border-gray-100 shadow-md rounded-2xl hover:shadow-xl"
+//               >
+//                 <h2 className="mb-3 text-lg font-semibold text-blue-800">
+//                   ⭐ {fb.rating}/5
+//                 </h2>
+//                 <div className="space-y-1 text-sm text-gray-700">
+//                   <p>
+//                     <span className="font-medium text-gray-800">
+//                       Service Feedback:
+//                     </span>{" "}
+//                     {fb.serviceFeedback}
+//                   </p>
+//                   <p>
+//                     <span className="font-medium text-gray-800">
+//                       App Feedback:
+//                     </span>{" "}
+//                     {fb.appFeedback}
+//                   </p>
+//                   {fb.comments && (
+//                     <p className="p-2 mt-2 italic text-gray-600 border border-blue-100 rounded-lg bg-blue-50">
+//                       “{fb.comments}”
+//                     </p>
+//                   )}
+//                 </div>
+//                 <p className="mt-3 text-xs text-gray-400">{fb.createdAt}</p>
+//               </div>
+//             ))}
+//           </div>
+//         )}
+//       </main>
+
+//       <BottomNav />
+//     </div>
+//   );
+// }
 
 
 // "use client";
@@ -490,6 +648,179 @@ export default function FeedbackPage() {
 //         </div>
 //       )}
 
+//       <BottomNav />
+//     </div>
+//   );
+// }
+
+
+
+
+// "use client";
+
+// import { useEffect, useState } from "react";
+// import { collection, getDocs, query, orderBy, doc, getDoc } from "firebase/firestore";
+// import { onAuthStateChanged } from "firebase/auth";
+// import { db, auth } from "@/lib/firebaseConfig";
+// import Header from "@/components/Header";
+// import BottomNav from "@/components/admin/BottomNav";
+
+// interface Feedback {
+//   id: string;
+//   userId: string;
+//   rating: number;
+//   serviceFeedback: string;
+//   appFeedback: string;
+//   comments?: string;
+//   createdAt?: string;
+// }
+
+// export default function UserFeedbackPage() {
+//   const [feedbacks, setFeedbacks] = useState<Feedback[]>([]);
+//   const [loading, setLoading] = useState(true);
+//   const [isAdmin, setIsAdmin] = useState(false);
+//   const [checkedAuth, setCheckedAuth] = useState(false);
+//   const [error, setError] = useState<string | null>(null);
+
+//   // Step 1: Check if user is admin
+//   useEffect(() => {
+//     const unsubscribe = onAuthStateChanged(auth, async (user) => {
+//       if (!user) {
+//         setIsAdmin(false);
+//         setCheckedAuth(true);
+//         setLoading(false);
+//         return;
+//       }
+
+//       try {
+//         const userRef = doc(db, "users", user.uid);
+//         const userSnap = await getDoc(userRef);
+
+//         if (userSnap.exists()) {
+//           const userData = userSnap.data();
+//           console.log("User data:", userData); // ✅ Debug: check what Firestore returns
+//           setIsAdmin(userData.isAdmin === true);
+//         } else {
+//           console.warn("User doc not found in Firestore.");
+//           setIsAdmin(false);
+//         }
+//       } catch (err) {
+//         console.error("Error checking admin status:", err);
+//         setError("Unable to verify admin status.");
+//       } finally {
+//         setCheckedAuth(true);
+//       }
+//     });
+
+//     return () => unsubscribe();
+//   }, []);
+
+//   // Step 2: Fetch feedback only for admins
+//   useEffect(() => {
+//     if (!isAdmin) {
+//       setLoading(false);
+//       return;
+//     }
+
+//     const fetchFeedback = async () => {
+//       try {
+//         const q = query(collection(db, "feedback"), orderBy("createdAt", "desc"));
+//         const querySnapshot = await getDocs(q);
+
+//         const feedbackList: Feedback[] = querySnapshot.docs.map((doc) => {
+//           const data = doc.data();
+//           return {
+//             id: doc.id,
+//             userId: data.userId || "Unknown",
+//             rating: data.rating || 0,
+//             serviceFeedback: data.serviceFeedback || "",
+//             appFeedback: data.appFeedback || "",
+//             comments: data.comments || "",
+//             createdAt: data.createdAt?.toDate?.()?.toLocaleString() || "N/A",
+//           };
+//         });
+
+//         setFeedbacks(feedbackList);
+//       } catch (err: any) {
+//         console.error("Error fetching feedback:", err);
+//         if (err.code === "permission-denied") {
+//           setError("You don’t have permission to view feedback.");
+//         } else {
+//           setError("Something went wrong while fetching feedback.");
+//         }
+//       } finally {
+//         setLoading(false);
+//       }
+//     };
+
+//     fetchFeedback();
+//   }, [isAdmin]);
+
+//   if (!checkedAuth) return <p className="text-center text-gray-500">Checking authentication…</p>;
+
+//   if (!isAdmin) {
+//     return (
+//       <div className="flex flex-col items-center justify-center min-h-screen bg-[#F3F6FA]">
+//         <Header />
+//         <main className="p-6 text-center">
+//           <h1 className="text-2xl font-bold text-red-600">🚫 Access Denied</h1>
+//           <p className="mt-2 text-gray-700">
+//             You don’t have permission to view this page.
+//           </p>
+//           <p className="mt-1 text-gray-500">
+//             Make sure your user document in Firestore has <code>isAdmin: true</code>
+//           </p>
+//         </main>
+//         <BottomNav />
+//       </div>
+//     );
+//   }
+
+//   return (
+//     <div className="flex flex-col min-h-screen bg-[#F3F6FA] font-['Manrope','Noto Sans',sans-serif]">
+//       <Header />
+//       <main className="flex-grow p-6">
+//         <h1 className="flex items-center gap-2 mb-6 text-3xl font-bold text-blue-700">
+//           📊 User Feedback
+//         </h1>
+
+//         {loading ? (
+//           <p className="text-center text-gray-500">Loading feedback...</p>
+//         ) : error ? (
+//           <p className="text-center text-red-500">{error}</p>
+//         ) : feedbacks.length === 0 ? (
+//           <p className="text-lg text-center text-gray-600">No feedback submitted yet.</p>
+//         ) : (
+//           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+//             {feedbacks.map((fb) => (
+//               <div
+//                 key={fb.id}
+//                 className="p-6 transition-all duration-300 bg-white border border-gray-100 shadow-md rounded-2xl hover:shadow-xl"
+//               >
+//                 <h2 className="mb-3 text-lg font-semibold text-blue-800">
+//                   ⭐ {fb.rating}/5
+//                 </h2>
+//                 <div className="space-y-1 text-sm text-gray-700">
+//                   <p>
+//                     <span className="font-medium text-gray-800">Service Feedback:</span>{" "}
+//                     {fb.serviceFeedback}
+//                   </p>
+//                   <p>
+//                     <span className="font-medium text-gray-800">App Feedback:</span>{" "}
+//                     {fb.appFeedback}
+//                   </p>
+//                   {fb.comments && (
+//                     <p className="p-2 mt-2 italic text-gray-600 border border-blue-100 rounded-lg bg-blue-50">
+//                       “{fb.comments}”
+//                     </p>
+//                   )}
+//                 </div>
+//                 <p className="mt-3 text-xs text-gray-400">{fb.createdAt}</p>
+//               </div>
+//             ))}
+//           </div>
+//         )}
+//       </main>
 //       <BottomNav />
 //     </div>
 //   );
